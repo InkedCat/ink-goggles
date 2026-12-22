@@ -72,6 +72,6 @@ jobs:
           echo "Brave answered with HTTP $status:"
           head -c 500 response.txt | tr -d '\r\n' | sed 's/^/  /' || true
           echo
-          if [ "$status" != 200 ]; then
+          if [ "$status" != 200 ] || ! jq -e '.success == true' response.txt > /dev/null; then
             echo "::warning::Brave did not accept the goggle (HTTP $status). Submit it by hand at https://search.brave.com/goggles/create"
           fi
