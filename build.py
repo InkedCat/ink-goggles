@@ -35,6 +35,8 @@ LINE_FORMATS = {
     "hosts": re.compile(r"(?:0\.0\.0\.0|127\.0\.0\.1)\s+([^\s#/]+)()\s*(?:#.*)?\Z"),
     # *://*.example.com/path/*
     "ublacklist": re.compile(r"(?:\*|https?)://(?:\*\.)?([^/\s*]+)(/[^\s*]*)\*?\Z"),
+    # example.com/path or *.example.com
+    "domains": re.compile(r"(?:\*\.)?([^/\s*]+)(/\S*)?\Z"),
 }
 
 
@@ -67,10 +69,15 @@ def parse(text, fmt, section=None):
         entry = normalize(*match.groups()) if match else None
         if entry:
             entries.add(entry)
+            if fmt == "domains" and line.startswith("*."):
+                entries.add((f"*.{entry[0]}", ""))
     return entries
 
 
 def to_rule(host, path):
+    if host.startswith("*."):
+        # Brave does not document whether site= covers subdomains, so match the URL.
+        return f"{host[1:]}/$discard"
     if not path:
         return f"$discard,site={host}"
     # "^" matches a URL separator or the end of the URL.
@@ -110,10 +117,16 @@ def fetch(url, attempts=3):
     return data.decode("utf-8")
 
 
+def load(source, fetcher):
+    if "file" in source:
+        return (ROOT / source["file"]).read_text(encoding="utf-8")
+    return fetcher(source["url"])
+
+
 def collect(sources, fetcher=fetch):
     entries = set()
     for source in sources:
-        found = parse(fetcher(source["url"]), source["format"], source.get("section"))
+        found = parse(load(source, fetcher), source["format"], source.get("section"))
         print(f"{source['name']}: {len(found)} entries")
         # A sudden collapse means the list moved, broke or changed format.
         # Failing keeps the previously published goggle in place.

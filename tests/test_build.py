@@ -36,6 +36,20 @@ class ParseTest(unittest.TestCase):
             build.parse(text, "ublacklist", "Slop"), {("a.com", ""), ("b.com", "/blog")}
         )
 
+    def test_domains(self):
+        text = "# note\n*.a.com\nb.com\nc.com/blog\n"
+        self.assertEqual(
+            build.parse(text, "domains"),
+            {("a.com", ""), ("*.a.com", ""), ("b.com", ""), ("c.com", "/blog")},
+        )
+
+    def test_every_platform_line_is_valid(self):
+        lines = (build.ROOT / "platforms.txt").read_text(encoding="utf-8").splitlines()
+        for line in lines:
+            if line and not line.startswith("#"):
+                with self.subTest(line=line):
+                    self.assertTrue(build.parse(line, "domains"))
+
     def test_rejects_unsafe_entries(self):
         for host, path in [
             ("com", ""),
@@ -72,6 +86,9 @@ class RenderTest(unittest.TestCase):
             "/user^$discard,site=dev.to\n",
         )
 
+    def test_subdomain_rule(self):
+        self.assertEqual(build.to_rule("*.a.com", ""), ".a.com/$discard")
+
     def test_rule_limit(self):
         entries = {(f"s{i}.com", "") for i in range(build.MAX_RULES + 1)}
         with self.assertRaises(ValueError):
@@ -92,6 +109,10 @@ class CollectTest(unittest.TestCase):
             build.collect([source, source], lambda url: next(bodies)),
             {("a.com", ""), ("b.com", "")},
         )
+
+    def test_local_file(self):
+        source = {"name": "s", "file": "platforms.txt", "format": "domains", "min_entries": 1}
+        self.assertIn(("medium.com", ""), build.collect([source]))
 
     def test_https_only(self):
         with self.assertRaises(ValueError):

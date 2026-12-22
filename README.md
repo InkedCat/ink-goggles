@@ -1,6 +1,6 @@
 # Ink Goggles
 
-A [Brave Search Goggle](https://search.brave.com/goggles) that removes AI slop websites from your search results. It is rebuilt every day from community blocklists.
+A [Brave Search Goggle](https://search.brave.com/goggles) that removes AI slop websites and low-quality tech sites, such as Medium, from your search results. It is rebuilt every day.
 
 ## Use it
 
@@ -17,10 +17,13 @@ Raw file: <https://raw.githubusercontent.com/InkedCat/ink-goggles/main/ink.goggl
 | [AI uBlock Origin Blacklist](https://github.com/alvi-se/ai-ublock-blacklist) | GPL-3.0 |
 | [image-search AI Blocklist](https://codeberg.org/just_a_husk/uBlockOrigin-AI-Blocklist), a maintained fork of the [Huge AI Blocklist](https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist) | CC0-1.0 |
 | [Bad Website Blocklist](https://github.com/popcar2/BadWebsiteBlocklist), "Low Effort Articles" section only | CC0-1.0 |
+| [`platforms.txt`](platforms.txt), tech platforms, tutorial sites and copycats picked for this goggle, partly from [Kagi's most blocked domains](https://kagi.com/stats?stat=insights) | GPL-3.0 |
 
-No listed site is trusted: everything in these lists is discarded, including AI services such as chatbots and image generators. When a list names only part of a site, such as one Medium author, only that part is discarded.
+No listed site is trusted: everything in these lists is discarded, including AI services such as chatbots and image generators. When a list names only part of a site, such as one blog on a shared host, only that part is discarded.
 
-To dispute an entry, report it to the list it comes from.
+The sites in `platforms.txt` are discarded whole, so good articles hosted there disappear too. Remove a line to keep a site.
+
+To dispute any other entry, report it to the list it comes from.
 
 ## How it works
 

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ink Goggles",
-    "description": "Removes AI slop websites from search results. Rebuilt daily from maintained community blocklists.",
+    "description": "Removes AI slop websites and low-quality tech sites from search results. Rebuilt daily from maintained blocklists.",
     "public": "true",
     "author": "InkedCat",
     "homepage": "https://github.com/InkedCat/ink-goggles",
@@ -27,6 +27,12 @@
       "format": "ublacklist",
       "section": "Low Effort Articles",
       "min_entries": 50
+    },
+    {
+      "name": "Low-quality tech sites",
+      "file": "platforms.txt",
+      "format": "domains",
+      "min_entries": 1
     }
   ]
 }

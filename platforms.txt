@@ -1,0 +1,55 @@
+# Sites with a lot of low-quality tech content.
+# One site per line. "*.example.com" also covers every subdomain.
+# "example.com/path" covers only that part of the site.
+
+# Platforms
+*.medium.com
+dev.to
+hashnode.com
+*.hashnode.dev
+hackernoon.com
+dzone.com
+c-sharpcorner.com
+coderlegion.com
+differ.blog
+
+# Tech publications hosted on Medium, or moved off it
+*.gopubby.com
+*.plainenglish.io
+aiadvances.org
+awstip.com
+betterprogramming.pub
+blog.cubed.run
+blog.devgenius.io
+blog.gopenai.com
+blog.stackademic.com
+codeburst.io
+faun.pub
+generativeai.pub
+infosecwriteups.com
+itnext.io
+levelup.gitconnected.com
+medium.datadriveninvestor.com
+pub.towardsai.net
+systemweakness.com
+towardsai.com
+towardsaws.com
+towardsdev.com
+
+# Tutorial sites that Kagi users often block (https://kagi.com/stats?stat=insights)
+*.geeksforgeeks.org
+codegrepper.com
+educba.com
+programcreek.com
+w3schools.com
+
+# Copycats and scrapers that Kagi users often block
+9to5answer.com
+bleepcoder.com
+coder.social
+geekrepos.com
+giters.com
+githubplus.com
+issuehint.com
+newbedev.com
+solveforum.com
