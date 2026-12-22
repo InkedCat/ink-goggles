@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "Ink Goggles",
+    "description": "Removes AI slop websites from search results. Rebuilt daily from maintained community blocklists.",
+    "public": "true",
+    "author": "InkedCat",
+    "homepage": "https://github.com/InkedCat/ink-goggles",
+    "issues": "https://github.com/InkedCat/ink-goggles/issues",
+    "license": "GPL-3.0"
+  },
+  "sources": [
+    {
+      "name": "AI uBlock Origin Blacklist",
+      "url": "https://raw.githubusercontent.com/alvi-se/ai-ublock-blacklist/master/list.txt",
+      "format": "adblock",
+      "min_entries": 1500
+    },
+    {
+      "name": "image-search AI Blocklist",
+      "url": "https://codeberg.org/just_a_husk/uBlockOrigin-AI-Blocklist/raw/branch/main/noai_hosts.txt",
+      "format": "hosts",
+      "min_entries": 1500
+    },
+    {
+      "name": "Bad Website Blocklist (low effort articles)",
+      "url": "https://raw.githubusercontent.com/popcar2/BadWebsiteBlocklist/main/uBlacklist.txt",
+      "format": "ublacklist",
+      "section": "Low Effort Articles",
+      "min_entries": 50
+    }
+  ]
+}
