@@ -31,7 +31,7 @@ The [workflow](.github/workflows/publish.yml) runs daily at 04:23 UTC, and can b
 
 If a list is unreachable or suddenly shrinks, the run fails and the previous goggle stays in place. Entries that are not valid hostnames and paths are dropped.
 
-Brave keeps its own copy of the goggle. To load a newer version, submit the raw file URL at <https://search.brave.com/goggles/create>.
+Brave keeps its own copy of the goggle, so every run also resubmits it. That request is undocumented and may stop working. If a run shows a warning, submit the raw file URL at <https://search.brave.com/goggles/create>.
 
 ## Development
 

@@ -18,7 +18,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,3 +45,33 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update goggle ($(date -u +%F))"
           git push
+
+      # Brave only refreshes its copy when the URL is submitted again. This is the
+      # request made by https://search.brave.com/goggles/create. It is undocumented,
+      # so a failure is reported as a warning and does not fail the run.
+      - name: Submit to Brave Search
+        run: |
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/ink.goggle"
+
+          # GitHub caches raw files for a few minutes: wait for the new version.
+          for attempt in $(seq 40); do
+            if curl -sf --max-time 20 "$url" | cmp -s - ink.goggle; then
+              fresh=true
+              break
+            fi
+            sleep 10
+          done
+          if [ -z "${fresh:-}" ]; then
+            echo "::warning::The raw file is still outdated, so it was not submitted to Brave."
+            exit 0
+          fi
+
+          encoded=$(jq -rn --arg url "$url" '$url | @uri')
+          status=$(curl -s --max-time 60 --retry 3 -o response.txt -w '%{http_code}' \
+            --data '' "https://search.brave.com/api/goggles/submit?url=$encoded") || true
+          echo "Brave answered with HTTP $status:"
+          head -c 500 response.txt | tr -d '\r\n' | sed 's/^/  /' || true
+          echo
+          if [ "$status" != 200 ]; then
+            echo "::warning::Brave did not accept the goggle (HTTP $status). Submit it by hand at https://search.brave.com/goggles/create"
+          fi
